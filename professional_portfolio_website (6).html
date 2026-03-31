@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sankalp Singh | Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #fff;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(2,6,23,0.9);
+      display: flex;
+      justify-content: center;
+      padding: 15px 0;
+      z-index: 1000;
+    }
+
+    header a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    header a:hover {
+      background: #38bdf8;
+      color: black;
+    }
+
+    .hero {
+      position: relative;
+
+      margin-top: 70px;
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(-45deg, #0f172a, #1e293b, #020617, #334155);
+      overflow: hidden;
+      background-size: 400% 400%;
+      animation: gradientBG 10s ease infinite;
+    }
+
+    
+      100% { transform: translate(50px, 50px); }
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .hero h1 {
+      font-size: 60px;
+      transition: all 0.4s ease;
+      cursor: pointer;
+      animation: fadeSlide 1.2s ease;
+    }
+
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero h1:hover {
+      transform: scale(1.1);
+      color: #38bdf8;
+      text-shadow: 0 0 20px rgba(56,189,248,0.8);
+    }
+
+    .hero p {
+      font-size: 22px;
+      margin-top: 10px;
+      animation: fadeSlide 1.8s ease;
+    }
+
+    .btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #38bdf8;
+      border: none;
+      color: black;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    section {
+      padding: 60px 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      background: #334155;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #020617;
+    }
+  
+
+    /* Global hover effects */
+    h2 {
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    h2:hover {
+      color: #38bdf8;
+      transform: translateX(5px);
+    }
+
+    p {
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    p:hover {
+      color: #38bdf8;
+      transform: scale(1.03);
+    }
+
+    .btn {
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #0ea5e9;
+      transform: scale(1.12);
+      box-shadow: 0 10px 25px rgba(56,189,248,0.6);
+      color: black;
+    }
+
+    header a:hover {
+      background: #38bdf8;
+      color: black;
+      transform: scale(1.1);
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      background: #334155;
+      box-shadow: 0 10px 30px rgba(56,189,248,0.3);
+    }
+
+    /* Removed section hover movement for smooth navigation */
+
+  
+
+    /* Remove hover effect from About, Education, Skills, Projects, Contact, Achievements headings */
+    #about h2, #education h2, #certifications h2, #skills h2, #projects h2, #contact h2, #achievements h2 {
+      transition: none;
+      cursor: default;
+    }
+
+    #about h2:hover, #education h2:hover, #skills h2:hover, #projects h2:hover, #contact h2:hover, #achievements h2:hover {
+      color: inherit;
+      transform: none;
+    }
+    #about h2, #education h2, #certifications h2, #skills h2, #projects h2, #contact h2 {
+      transition: none;
+      cursor: default;
+    }
+
+    #about h2:hover, #education h2:hover, #skills h2:hover, #projects h2:hover, #contact h2:hover {
+      color: inherit;
+      transform: none;
+    }
+    #about h2, #education h2 {
+      transition: none;
+      cursor: default;
+    }
+
+    #about h2:hover, #education h2:hover {
+      color: inherit;
+      transform: none;
+    }
+
+    /* Remove hover effect from About section text */
+    #about p {
+      transition: none;
+      cursor: default;
+    }
+
+    #about p:hover {
+      color: inherit;
+      transform: none;
+    }
+
+  
+
+    /* Remove hover inside B.Tech education card */
+    #education .card p, #education .card h3 {
+      transition: none;
+      cursor: default;
+      text-align: center;
+    }
+
+    #education .card {
+      text-align: center;
+    }
+
+    #education .card p:hover, #education .card h3:hover {
+      color: inherit;
+      transform: none;
+    }
+
+  
+
+    /* Certifications layout: 2 in one row, rectangular cards */
+    #certifications .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    #certifications .card {
+      height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    #certifications .card a {
+      margin-top: auto;
+    }
+
+    #certifications .card a {
+      margin-top: auto;
+    }
+
+    #certifications .card h3 {
+      margin-bottom: 5px;
+    }
+
+    #certifications .card p {
+      margin-bottom: 10px;
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+  
+
+    /* Remove hover effect from Certification content */
+    #certifications p {
+      transition: none;
+      cursor: default;
+    }
+
+    #certifications p:hover {
+      color: inherit;
+      transform: none;
+    }
+
+    /* Enable hover effects in Certifications section */
+    #certifications .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      background: #334155;
+      box-shadow: 0 10px 30px rgba(56,189,248,0.3);
+    }
+
+    #certifications a:hover {
+      transform: none;
+      box-shadow: none;
+      background: #38bdf8;
+      color: black;
+    }
+
+    /* Fix Next button hover inside certifications */
+    #certifications .next-btn:hover {
+      transform: scale(1.1);
+      background: #0ea5e9;
+      box-shadow: 0 8px 20px rgba(56,189,248,0.5);
+    }
+
+    /* Remove hover effect completely from certification headings */
+    #certifications h3 {
+      transition: none !important;
+      cursor: default;
+      color: #ffffff;
+    }
+
+    #certifications h3:hover {
+      color: #ffffff !important;
+      transform: none !important;
+    }
+
+    /* Remove hover effect from certification section heading */
+    #certifications h2 {
+      transition: none !important;
+      cursor: default;
+    }
+
+    #certifications h2:hover {
+      color: inherit !important;
+      transform: none !important;
+    }
+
+    /* Skills section: 2 cards in one row with equal rectangular size */
+    #skills .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    #skills .card {
+      height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    #skills .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      background: #334155;
+      box-shadow: 0 10px 30px rgba(56,189,248,0.3);
+    }
+
+    #skills .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      background: #334155;
+      box-shadow: 0 10px 30px rgba(56,189,248,0.3);
+    }
+
+    #skills h3, #skills p {
+      transition: none;
+      cursor: default;
+    }
+
+    #skills h3:hover, #skills p:hover {
+      color: inherit;
+      transform: none;
+    }
+
+    #certifications h3:hover {
+      color: #ffffff !important;
+      transform: none !important;
+    }
+
+    /* Remove hover effect from certification section heading */
+    #certifications h2 {
+      transition: none !important;
+      cursor: default;
+    }
+
+    #certifications h2:hover {
+      color: inherit !important;
+      transform: none !important;
+    }
+
+    #certifications a:hover {
+      transform: none;
+      box-shadow: none;
+      background: #38bdf8;
+      color: black;
+    }
+
+    /* Remove hover effect completely from certification headings */
+    #certifications h3 {
+      transition: none !important;
+      cursor: default;
+      color: #ffffff;
+    }
+
+    #certifications h3:hover {
+      color: #ffffff !important;
+      transform: none !important;
+    }
+
+    /* Remove hover effect from certification section heading */
+    #certifications h2 {
+      transition: none !important;
+      cursor: default;
+    }
+
+    #certifications h2:hover {
+      color: inherit !important;
+      transform: none !important;
+    }
+
+    #certifications h3:hover {
+      color: #ffffff !important;
+      transform: none !important;
+    }
+
+    /* Remove hover effect from certification section heading */
+    #certifications h2 {
+      transition: none !important;
+      cursor: default;
+    }
+
+    #certifications h2:hover {
+      color: inherit !important;
+      transform: none !important;
+    }
+
+  
+
+    /* Remove hover from Contact text */
+    #contact p {
+      transition: none;
+      cursor: default;
+    }
+
+    #contact p:hover {
+      color: inherit;
+      transform: none;
+    }
+
+  
+
+    /* Zoom effect on project buttons */
+    #projects .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #projects ul {
+      flex-grow: 1;
+    }
+
+    #projects a {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #projects a:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 20px rgba(56,189,248,0.4);
+    }
+
+  
+
+    /* Next button style */
+    .next-btn {
+      margin-top: 25px;
+      display: inline-block;
+      padding: 10px 18px;
+      background: #38bdf8;
+      color: black;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .next-btn:hover {
+      transform: scale(1.1);
+      background: #0ea5e9;
+      box-shadow: 0 8px 20px rgba(56,189,248,0.5);
+    }
+
+  
+
+    /* Gradient animated text */
+    .gradient-text {
+      background: linear-gradient(90deg, #38bdf8, #0ea5e9, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientMove 3s linear infinite;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0%; }
+      100% { background-position: 200%; }
+    }
+
+    
+
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="#about">About</a>
+  <a href="#education">Education</a>
+  <a href="#certifications">Certifications</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#achievements">Achievements</a>
+  <a href="#contact">Contact</a>
+</header>
+
+<section class="hero">
+  <h1>Hello, I'm Sankalp Singh</h1>
+  <p class="gradient-text">Aspiring Data Analyst | CSE Student</p>
+  <a href="https://docs.google.com/document/d/1FNKQXaFF5WZyKwe8JXSANqcWA9ZtR3pDxM3tXLYb-tQ/edit?usp=sharing" target="_blank" class="btn" style="display:inline-block;">Download CV</a>
+</section>
+
+<section id="about">
+  
+  <h2>About Me</h2>
+  <p>I am a Computer Science student at Lovely Professional University with strong skills in data analytics, Power BI, and Python. I enjoy building interactive dashboards and solving real-world problems using data. With hands-on experience in projects and database systems, I am continuously improving my problem-solving and analytical skills.</p>
+  <div style="text-align:center;"><a href="#education" class="next-btn">Next →</a></div>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Bachelor of Technology (B.Tech) - Computer Science & Engineering</h3>
+      <p>Lovely Professional University, Punjab, India</p>
+      <p>CGPA: 7.06</p>
+      <p>Since Aug 2023</p>
+    </div>
+
+    <div class="card">
+      <h3>Intermediate (12th)</h3>
+      <p>Bishop Johnson School & College, Prayagraj, UP</p>
+      <p>Percentage: 61%</p>
+      <p>Apr 2021 - Mar 2022</p>
+    </div>
+
+    <div class="card">
+      <h3>Matriculation (10th)</h3>
+      <p>Bishop Johnson School & College, Prayagraj, UP</p>
+      <p>Percentage: 58%</p>
+      <p>May 2019 - Apr 2020</p>
+    </div>
+  </div>
+  <div style="text-align:center;"><a href="#certifications" class="next-btn">Next →</a></div>
+</section>
+
+<section id="certifications">
+  <h2>Certifications</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Cloud Computing (NPTEL)</h3>
+      <p>Completed certification in Cloud Computing covering core concepts of cloud architecture, services, and deployment models.</p>
+      <a href="https://docs.google.com/document/d/1Btncmp1XPoTzFZoB-Wwltseayp3xUYibqz6lpxeG2wQ/preview" target="_blank" style="margin-top:10px; display:inline-block; padding:8px 15px; background:#38bdf8; color:black; border-radius:5px; text-decoration:none; font-weight:bold;">Show Certificate</a>
+    </div>
+
+    
+    <div class="card">
+      <h3>Object-Oriented Programming using C++ (LPU)</h3>
+      <p>Learned OOP concepts, C++ fundamentals, and problem-solving techniques with practical coding experience.</p>
+      <a href="https://docs.google.com/document/d/1V_eHrgEGr71iL05VahNYZyCcPd940IDjHEg_tuL1gZo/preview" target="_blank" style="margin-top:10px; display:inline-block; padding:8px 15px; background:#38bdf8; color:black; border-radius:5px; text-decoration:none; font-weight:bold;">Show Certificate</a>
+    </div>
+  </div>
+  <div style="text-align:center;"><a href="#skills" class="next-btn">Next →</a></div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Technical Skills</h3>
+      <p>C++, Java, SQL</p>
+      <p>Strong programming and database skills for building efficient and scalable applications.</p>
+    </div>
+    <div class="card">
+      <h3>Tools & Platforms</h3>
+      <p>VS Code, Jupyter</p>
+      <p>Used for coding, data analysis, and developing interactive projects efficiently.</p>
+    </div>
+  </div>
+  <div style="text-align:center;"><a href="#projects" class="next-btn">Next →</a></div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="grid">
+    <div class="card" style="display:flex; flex-direction:column; align-items:center;">
+      <h3>📊 Market Segment Dashboard</h3>
+      <ul style="text-align:left; padding-left:20px; width:100%;">
+        <li>Developed an interactive dashboard using Power BI.</li>
+        <li>Analyzed market trends and consumer behavior.</li>
+        <li>Created DAX measures and advanced visuals.</li>
+        <li>Helped in data-driven decision making.</li>
+      </ul>
+      <a href="https://github.com/YashThakur4/Power-BI-" target="_blank" style="margin:15px auto 0 auto; display:block; padding:8px 15px; background:#38bdf8; color:black; border-radius:5px; text-decoration:none; font-weight:bold; text-align:center;">🐙 View Project</a>
+    </div>
+    <div class="card" style="display:flex; flex-direction:column; align-items:center;">
+      <h3>🚆 Train Booking App (UI/UX Design)</h3>
+      <ul style="text-align:left; padding-left:20px; width:100%;">
+        <li>Designed using Figma.</li>
+        <li>Created wireframes and high-fidelity UI screens.</li>
+        <li>Focused on smooth navigation and user experience.</li>
+        <li>Built interactive prototypes for booking flow.</li>
+      </ul>
+      <a href="https://www.figma.com/proto/RQfGUAZgwGNTwCiHvlno2c/Untitled?node-id=50-2" target="_blank" style="margin:15px auto 0 auto; display:block; padding:8px 15px; background:#38bdf8; color:black; border-radius:5px; text-decoration:none; font-weight:bold; text-align:center;">🎨 View Project</a>
+    </div>
+      <div class="card" style="display:flex; flex-direction:column; align-items:center;">
+      <h3>🚗 Car Rental System (OOP – Summer Training)</h3>
+      <ul style="text-align:left; padding-left:20px; width:100%;">
+        <li>Developed using C++ with OOP concepts.</li>
+        <li>Allows users to view and book cars.</li>
+        <li>Calculates rental charges automatically.</li>
+        <li>User-friendly and simple interface.</li>
+      </ul>
+      <a href="#" target="_blank" style="margin:15px auto 0 auto; display:block; padding:8px 15px; background:#38bdf8; color:black; border-radius:5px; text-decoration:none; font-weight:bold; text-align:center;">🚗 View Project</a>
+    </div>
+  </div>
+  <div style="text-align:center;"><a href="#achievements" class="next-btn">Next →</a></div>
+</section>
+
+<section id="achievements">
+  <h2>Achievements</h2>
+  <div class="grid" style="grid-template-columns: 1fr;">
+    <div class="card" style="height:auto;">
+      <ul style="text-align:left; margin:0; padding-left:20px;">
+        <li>Solved 100+ problems on LeetCode using C++ and Data Structures & Algorithms.</li>
+        <li>Achieved 1400+ rating on HackerRank coding platform.</li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align:center;"><a href="#contact" class="next-btn">Next →</a></div>
+</section>
+
+<section id="contact">
+  <h2>Contact Me</h2>
+  <p>Email: Sankalp.singh352@gmail.com</p>
+  <p>Phone: 9044347191</p>
+  <p><a href="https://www.linkedin.com/in/sankalp-singh41/" target="_blank" style="color:#38bdf8; text-decoration:none; font-weight:bold;">🔗 LinkedIn Profile</a></p>
+  <p><a href="https://github.com/YashThakur4" target="_blank" style="color:#38bdf8; text-decoration:none; font-weight:bold;">🐙 GitHub Profile</a></p>
+</section>
+
+<footer>
+  <p>© 2026 Sankalp Singh</p>
+</footer>
+
+
+
+<script>
+  
+
+  
+</script>
+
+</body>
+</html>
